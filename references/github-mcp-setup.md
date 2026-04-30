@@ -1,115 +1,115 @@
-# Configuração do MCP GitHub no Claude Code
+# GitHub MCP Setup in Claude Code
 
-## O que é o MCP GitHub
+## What is the GitHub MCP
 
-O MCP (Model Context Protocol) do GitHub permite que o Claude acesse repositórios,
-leia arquivos e navegue pela estrutura de pastas diretamente do terminal, sem precisar
-clonar o repositório manualmente.
+The GitHub MCP (Model Context Protocol) allows Claude to access repositories,
+read files, and navigate folder structures directly from the terminal, without needing
+to clone the repository manually.
 
 ---
 
-## Passo a passo de instalação
+## Step-by-step installation
 
-### 1. Pré-requisitos
+### 1. Prerequisites
 
-- Node.js instalado (`node --version` para verificar)
-- Claude Code instalado (`claude --version`)
-- Token de acesso pessoal do GitHub (veja abaixo)
+- Node.js installed (`node --version` to check)
+- Claude Code installed (`claude --version`)
+- GitHub personal access token (see below)
 
-### 2. Criar token no GitHub
+### 2. Create a token on GitHub
 
-1. Acesse: https://github.com/settings/tokens
-2. Clique em **"Generate new token (classic)"**
-3. Marque as permissões:
-   - `repo` (acesso completo a repositórios privados)
-   - `read:org` (se seus repos estão em uma organização)
-4. Copie o token gerado (começa com `ghp_...`)
+1. Go to: https://github.com/settings/tokens
+2. Click **"Generate new token (classic)"**
+3. Check the permissions:
+   - `repo` (full access to private repositories)
+   - `read:org` (if your repos are in an organization)
+4. Copy the generated token (starts with `ghp_...`)
 
-### 3. Adicionar o MCP GitHub ao Claude Code
+### 3. Add the GitHub MCP to Claude Code
 
-Execute no terminal:
+Run in the terminal:
 
 ```bash
 claude mcp add github -- npx -y @modelcontextprotocol/server-github
 ```
 
-Quando solicitado, informe o token:
+When prompted, enter the token:
 
 ```bash
 GITHUB_PERSONAL_ACCESS_TOKEN=ghp_SEU_TOKEN_AQUI
 ```
 
-### 4. Verificar instalação
+### 4. Verify installation
 
 ```bash
 claude mcp list
 ```
 
-Deve aparecer `github` na lista de MCPs ativos.
+`github` should appear in the list of active MCPs.
 
 ---
 
-## Como o Claude usa o MCP nesta skill
+## How Claude uses the MCP in this skill
 
-Com o MCP configurado, o Claude consegue automaticamente:
+With the MCP configured, Claude can automatically:
 
-### Listar arquivos do repositório
+### List repository files
 ```
-"Liste os arquivos na pasta data/clientes do repositório minha-org/meu-repo"
-```
-
-### Ler conteúdo de um dataset
-```
-"Leia as primeiras linhas do arquivo data/clientes/base_clientes.csv"
+"List the files in the data/clientes folder of the repository minha-org/meu-repo"
 ```
 
-### Descobrir datasets novos
+### Read dataset content
 ```
-"Quais arquivos .parquet existem no repositório?"
+"Read the first lines of the file data/clientes/base_clientes.csv"
 ```
 
-### Verificar estrutura de pastas
+### Discover new datasets
 ```
-"Mostre a estrutura de pastas do diretório data/"
+"What .parquet files exist in the repository?"
+```
+
+### Check folder structure
+```
+"Show the folder structure of the data/ directory"
 ```
 
 ---
 
-## Variáveis a configurar no SKILL.md
+## Variables to configure in SKILL.md
 
-Após instalar, atualize o arquivo `SKILL.md` e `references/catalog.md` com:
+After installing, update the `SKILL.md` and `references/catalog.md` files with:
 
-| Variável | Onde substituir | Exemplo |
+| Variable | Where to replace | Example |
 |---|---|---|
-| `SUA-ORG` | catalog.md linha 3 | `nubank` |
-| `SEU-REPO` | catalog.md linha 3 | `data-lake-exports` |
-| Paths dos datasets | catalog.md, cada entrada | `data/clientes/base.csv` |
+| `SUA-ORG` | catalog.md line 3 | `nubank` |
+| `SEU-REPO` | catalog.md line 3 | `data-lake-exports` |
+| Dataset paths | catalog.md, each entry | `data/clientes/base.csv` |
 
 ---
 
-## Solução de problemas
+## Troubleshooting
 
-**Token inválido**: Verifique se o token tem as permissões `repo` e não expirou.
+**Invalid token**: Check that the token has `repo` permissions and has not expired.
 
-**Repositório não encontrado**: Confirme que o nome `org/repo` está correto e que o token tem acesso.
+**Repository not found**: Confirm that the `org/repo` name is correct and that the token has access.
 
-**Arquivo não encontrado**: O path no catálogo pode estar desatualizado. Use o MCP para listar
-o diretório e corrija o catálogo.
+**File not found**: The path in the catalog may be outdated. Use the MCP to list
+the directory and fix the catalog.
 
 ```bash
-# Para re-autenticar o MCP
+# To re-authenticate the MCP
 claude mcp remove github
 claude mcp add github -- npx -y @modelcontextprotocol/server-github
 ```
 
 ---
 
-## Referência de comandos MCP GitHub úteis
+## Useful GitHub MCP command reference
 
-| Ação | Comando MCP |
+| Action | MCP command |
 |---|---|
-| Listar diretório | `list_directory` |
-| Ler arquivo | `get_file_contents` |
-| Buscar arquivos | `search_code` |
-| Ver commits recentes | `list_commits` |
-| Ver branches | `list_branches` |
+| List directory | `list_directory` |
+| Read file | `get_file_contents` |
+| Search files | `search_code` |
+| View recent commits | `list_commits` |
+| View branches | `list_branches` |

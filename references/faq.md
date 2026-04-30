@@ -1,77 +1,77 @@
-# FAQ — Perguntas que a skill já sabe responder
+# FAQ — Questions the skill already knows how to answer
 
-> Estas perguntas foram validadas com output real do Databricks.
-> Use-as como ponto de partida ou adapte para o seu contexto.
+> These questions have been validated with real output from Databricks.
+> Use them as a starting point or adapt them to your context.
 
 ---
 
-## 📊 Base de clientes U18
+## 📊 U18 Customer Base
 
-| # | Pergunta | Dataset | Campo-chave |
+| # | Question | Dataset | Key field |
 |---|---|---|---|
-| 1 | Quantos clientes U18 ativos o Nubank tem hoje? | `underage_current_snapshot` | `customer__id` |
-| 2 | Quantos clientes graduaram em um determinado mês? | `monthly_underage_customers` | `graduation_month` |
-| 3 | Qual a distribuição de clientes U18 por faixa etária? | `underage_current_snapshot` | `customer_age_group` |
-| 4 | Quantos clientes U18 deram release no último mês? | `underage_current_snapshot` | `release_month = LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))` |
-| 5 | Quantos clientes U18 têm data de graduação prevista nos próximos 3 meses? | `underage_current_snapshot` | `graduation_month` |
+| 1 | How many active U18 customers does Nubank have today? | `underage_current_snapshot` | `customer__id` |
+| 2 | How many customers graduated in a given month? | `monthly_underage_customers` | `graduation_month` |
+| 3 | What is the distribution of U18 customers by age group? | `underage_current_snapshot` | `customer_age_group` |
+| 4 | How many U18 customers had a release in the last month? | `underage_current_snapshot` | `release_month = LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))` |
+| 5 | How many U18 customers have a scheduled graduation date in the next 3 months? | `underage_current_snapshot` | `graduation_month` |
 
 ---
 
 ## 📉 Churn
 
-> **Definição**: soft churn é o evento de completar 4 meses consecutivos de inatividade (para clientes que já foram ativos). Não é um estado — é um evento pontual. Sempre usar o último mês fechado; meses abertos inflam os números.
+> **Definition**: soft churn is the event of completing 4 consecutive months of inactivity (for customers who were previously active). It is not a state — it is a one-time event. Always use the last closed month; open months inflate the numbers.
 
-| # | Pergunta | Dataset | Campo-chave |
+| # | Question | Dataset | Key field |
 |---|---|---|---|
-| 6 | Qual a taxa de hard churn de clientes U18 no último mês? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_hard_churn` / `total_underages` |
-| 7 | Qual a taxa de soft churn de clientes U18 no último mês? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_soft_churn` / `total_underages` |
-| 8 | Qual a evolução do churn nos últimos 6 meses? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_hard_churn`, `underage_soft_churn`, `month` |
-| 9 | Qual faixa etária tem maior taxa de soft churn? | `2025_h2_okrs_kpis_baseline_dataset` + `monthly_underage_customers` | `soft_churn`, `customer_age_group` |
+| 6 | What is the hard churn rate for U18 customers in the last month? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_hard_churn` / `total_underages` |
+| 7 | What is the soft churn rate for U18 customers in the last month? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_soft_churn` / `total_underages` |
+| 8 | How has churn evolved over the last 6 months? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_hard_churn`, `underage_soft_churn`, `month` |
+| 9 | Which age group has the highest soft churn rate? | `2025_h2_okrs_kpis_baseline_dataset` + `monthly_underage_customers` | `soft_churn`, `customer_age_group` |
 
 ---
 
 ---
 
-## 😊 NPS / Satisfação
+## 😊 NPS / Satisfaction
 
-> **Atenção**: a coluna `nps` em `internal_nps_responses` é codificada como **-1** (detrator) / **0** (neutro) / **1** (promotor) — não a nota bruta 0–10. Para rNPS pré-calculado, usar `grouped_dataset`.
+> **Note**: the `nps` column in `internal_nps_responses` is encoded as **-1** (detractor) / **0** (neutral) / **1** (promoter) — not the raw 0–10 score. For pre-calculated rNPS, use `grouped_dataset`.
 
-| # | Pergunta | Dataset | Campo-chave |
+| # | Question | Dataset | Key field |
 |---|---|---|---|
-| 10 | Qual o rNPS atual dos clientes U18 ativos? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_rnps` |
-| 11 | Qual o rNPS atual dos graduados? | `2025_h2_okrs_kpis_grouped_dataset` | `graduates_rnps` |
-| 12 | Como evoluiu o rNPS de U18 e graduados nos últimos 6 meses? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_rnps`, `graduates_rnps`, `month` |
-| 13 | Qual a distribuição de promotores, neutros e detratores entre U18? | `internal_nps_responses` + `monthly_underage_customers` | `nps` (-1/0/1), `nps_type = 'relationship'` |
+| 10 | What is the current rNPS of active U18 customers? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_rnps` |
+| 11 | What is the current rNPS of Graduates? | `2025_h2_okrs_kpis_grouped_dataset` | `graduates_rnps` |
+| 12 | How has the rNPS of U18 and Graduates evolved over the last 6 months? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_rnps`, `graduates_rnps`, `month` |
+| 13 | What is the distribution of promoters, neutrals, and detractors among U18? | `internal_nps_responses` + `monthly_underage_customers` | `nps` (-1/0/1), `nps_type = 'relationship'` |
 
 ---
 
 ---
 
-## 🏦 Principalidade (PBR / PBA)
+## 🏦 Primary bank status (PBR / PBA)
 
-> **PBR** = Principal Banking Relationship (Nubank é o banco principal). **PBA** = Principal Banking Account (definição mais ampla). PBR mensal = stock de graduados que hoje usam o Nubank como banco principal. PBR D+90 = % de cada cohort de graduados que adotou PBR 3 meses após virar adulto.
-> **Atenção**: ao calcular PBR D+90 por cohort, sempre usar `DISTINCT customer__id` no cohort — `monthly_underage_customers` tem 1 linha por mês, não por cliente.
+> **PBR** = Principal Banking Relationship (Nubank is the primary bank). **PBA** = Principal Banking Account (broader definition). Monthly PBR = stock of Graduates who currently use Nubank as their primary bank. PBR D+90 = % of each graduation cohort that adopted PBR 3 months after becoming an adult.
+> **Note**: when calculating PBR D+90 by cohort, always use `DISTINCT customer__id` in the cohort — `monthly_underage_customers` has 1 row per month, not per customer.
 
-| # | Pergunta | Dataset | Campo-chave |
+| # | Question | Dataset | Key field |
 |---|---|---|---|
-| 14 | Como evoluiu o PBR e PBA dos graduados nos últimos meses? | `2025_h2_okrs_kpis_grouped_dataset` | `graduates_pbr`, `graduates_pba` |
-| 15 | Qual o PBR D+90 por cohort de graduação? | `monthly_underage_customers` (DISTINCT) + `customer_engagement_and_profitability` | `graduation_month`, `pbr`, `month = LAST_DAY(ADD_MONTHS(graduation_month, 3))` |
+| 14 | How has PBR and PBA for Graduates evolved over recent months? | `2025_h2_okrs_kpis_grouped_dataset` | `graduates_pbr`, `graduates_pba` |
+| 15 | What is the PBR D+90 by graduation cohort? | `monthly_underage_customers` (DISTINCT) + `customer_engagement_and_profitability` | `graduation_month`, `pbr`, `month = LAST_DAY(ADD_MONTHS(graduation_month, 3))` |
 
 ---
 
 ---
 
-## 📦 Produtos e Features
+## 📦 Products and Features
 
-> **Atenção**: campos de adoção no `grouped_dataset` (`underage_money_boxes_adoption`, `overall_cc_adoption`, etc.) são **ratios (0–1)**, não contagens nem percentuais. Multiplicar por 100 para obter %.
+> **Note**: adoption fields in `grouped_dataset` (`underage_money_boxes_adoption`, `overall_cc_adoption`, etc.) are **ratios (0–1)**, not counts or percentages. Multiply by 100 to get %.
 
-| # | Pergunta | Dataset | Campo-chave |
+| # | Question | Dataset | Key field |
 |---|---|---|---|
-| 16 | Qual a taxa de adoção de caixinhas entre U18? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_money_boxes_adoption` (ratio) |
-| 17 | Qual a taxa de adoção de cartão de crédito entre U18? | `2025_h2_okrs_kpis_grouped_dataset` | `overall_cc_adoption` (ratio) |
-| 18 | Quantos U18 portaram chave PIX para o Nubank no último mês? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_pix_key_claimed` (ratio) |
-| 19 | Qual o AUC de caixinhas, PV de CC e ticket médio de gastos U18? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_money_boxes_auc`, `monthly_cc_pv`, `avg_underage_total_spend` |
+| 16 | What is the Savings Boxes (Caixinhas) adoption rate among U18? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_money_boxes_adoption` (ratio) |
+| 17 | What is the credit card adoption rate among U18? | `2025_h2_okrs_kpis_grouped_dataset` | `overall_cc_adoption` (ratio) |
+| 18 | How many U18 customers ported a PIX key to Nubank in the last month? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_pix_key_claimed` (ratio) |
+| 19 | What is the Caixinhas AUC, CC PV, and average spending ticket for U18? | `2025_h2_okrs_kpis_grouped_dataset` | `underage_money_boxes_auc`, `monthly_cc_pv`, `avg_underage_total_spend` |
 
 ---
 
-_Mais perguntas serão adicionadas conforme forem validadas._
+_More questions will be added as they are validated._

@@ -1,249 +1,249 @@
-# Overview do Segmento Under 18 — Nubank Brasil
+# Under 18 Segment Overview — Nubank Brazil
 
-> ⚠️ **Este arquivo é um fallback — não use os números diretamente.**
-> Quando apresentar o overview, a skill deve **sempre buscar valores frescos no Databricks** primeiro.
-> Os números abaixo são atualizados automaticamente pela skill após cada consulta bem-sucedida.
-> Última atualização automática: **abril/2026** — se esta data estiver defasada, rode o overview novamente.
+> ⚠️ **This file is a fallback — do not use the numbers directly.**
+> When presenting the overview, the skill should **always fetch fresh values from Databricks** first.
+> The numbers below are automatically updated by the skill after each successful query.
+> Last automatic update: **April/2026** — if this date is stale, run the overview again.
 
 ---
 
-## 🏗️ O que é o segmento U18?
+## 🏗️ What is the U18 segment?
 
-Clientes que abriram conta no Nubank sendo **menores de idade** (até 17 anos), com o consentimento de um responsável legal (LG). O produto é uma conta de pagamento — sem cartão de crédito próprio. O cliente permanece "U18 ativo" até completar 18 anos, momento em que **gradua** automaticamente e migra para o segmento de adultos.
+Customers who opened an account at Nubank while **underage** (up to 17 years old), with the consent of a Legal Guardian (LG). The product is a payment account — with no credit card of their own. The customer remains "active U18" until they turn 18, at which point they **graduate** automatically and migrate to the adult segment.
 
-**Jornada resumida:**
+**Journey summary:**
 ```
-Release (abertura de conta) → U18 Ativo → Graduação (18 anos) → Cliente adulto
+Release (account opening) → Active U18 → Graduation (18 years old) → Adult customer
 ```
 
 ---
 
-## 👥 Tamanho e Perfil da Base
+## 👥 Base Size and Profile
 
-O segmento tem hoje **6,5 milhões de clientes ativos**. É uma base que se renova constantemente: todo mês entram ~256k novos menores (releases) e saem ~108k que completam 18 anos (graduações). O saldo líquido é positivo — o segmento cresce.
+The segment currently has **6.5 million active customers**. It is a base that renews constantly: every month ~256k new minors join (releases) and ~108k who turn 18 leave (graduations). The net balance is positive — the segment is growing.
 
-Esse fluxo contínuo de entrada e saída é uma das particularidades do U18: ao contrário de outros segmentos, a "saída" (graduação) não é churn — é sucesso. O objetivo do segmento é que o cliente gradua fidelizado ao Nubank.
+This continuous inflow and outflow is one of the U18 segment's defining characteristics: unlike other segments, "exiting" (graduation) is not churn — it is success. The segment's goal is for customers to graduate as loyal Nubank users.
 
-| Métrica | Valor | Referência |
+| Metric | Value | Reference |
 |---|---|---|
-| U18 ativos (snapshot) | **6.496.255** | abr/2026 |
-| Releases por mês | **256.456** | mar/2026 |
-| Graduações por mês | **108.516** | mar/2026 |
-| Graduações previstas (próx. 3 meses) | **~359k** | abr/2026 |
-| Responsáveis legais únicos (histórico) | **7.548.088** | abr/2026 |
-| Responsáveis legais únicos ativos | **~5,7MM** | abr/2026 |
+| Active U18s (snapshot) | **6,496,255** | Apr/2026 |
+| Releases per month | **256,456** | Mar/2026 |
+| Graduations per month | **108,516** | Mar/2026 |
+| Projected graduations (next 3 months) | **~359k** | Apr/2026 |
+| Unique Legal Guardians / LG (historical) | **7,548,088** | Apr/2026 |
+| Unique active Legal Guardians / LG | **~5.7MM** | Apr/2026 |
 
-### Distribuição por faixa etária (base ativa)
+### Age group distribution (active base)
 
-A base é concentrada em adolescentes — não em crianças pequenas. Isso tem implicações diretas de produto e comunicação: o público principal já tem autonomia para usar o app, entende dinheiro e está formando seus hábitos financeiros.
+The base is concentrated among teenagers — not young children. This has direct product and communication implications: the primary audience already has the autonomy to use the app, understands money, and is forming their financial habits.
 
-| Faixa | % da base | Contexto |
+| Age group | % of base | Context |
 |---|---|---|
-| 00–08 anos | 1,9% | Muito pequena — conta gerenciada quase exclusivamente pelo LG |
-| 09–12 anos | 17,9% | Pré-adolescentes — engajamento financeiro ainda limitado |
-| 13–15 anos | **41,3%** | **Maior faixa** — coração da base |
-| 16–17 anos | 38,9% | Alta autonomia, próximos da graduação |
-| 18+ | ~0,1% | Janela de processamento — desconsiderar |
+| 00–08 years | 1.9% | Very small — account managed almost exclusively by the LG |
+| 09–12 years | 17.9% | Pre-teens — financial engagement still limited |
+| 13–15 years | **41.3%** | **Largest age group** — heart of the base |
+| 16–17 years | 38.9% | High autonomy, close to graduation |
+| 18+ | ~0.1% | Processing window — disregard |
 
-> **Por que importa**: ~80% da base está entre 13–17 anos, ou seja, a menos de 5 anos da graduação. A janela de fidelização é curta — e começa agora.
+> **Why it matters**: ~80% of the base is between 13–17 years old, meaning less than 5 years from graduation. The loyalty window is short — and it starts now.
 
 ---
 
-## 📉 Saúde da Base — Churn
+## 📉 Base Health — Churn
 
-| Métrica | Valor | Tendência |
+| Metric | Value | Trend |
 |---|---|---|
-| Hard churn (conta encerrada) | **0,01%/mês** | Estável |
-| Soft churn (4 meses inativo) | **0,29%/mês** | Estável (~35x maior que hard churn) |
+| Hard churn (account closed) | **0.01%/month** | Stable |
+| Soft churn (4 months inactive) | **0.29%/month** | Stable (~35x higher than hard churn) |
 
-### Soft churn por faixa etária (mar/2026)
+### Soft churn by age group (Mar/2026)
 
-| Faixa | Taxa soft churn |
+| Age group | Soft churn rate |
 |---|---|
-| 00–08 | **0,63%** ← maior risco |
-| 16–17 | 0,44% |
-| 09–12 | 0,37% |
-| 13–15 | 0,32% |
+| 00–08 | **0.63%** ← highest risk |
+| 16–17 | 0.44% |
+| 09–12 | 0.37% |
+| 13–15 | 0.32% |
 
-> **Definição**: soft churn é o **evento pontual** em que o cliente completa 4 meses consecutivos de inatividade (tendo sido ativo antes). Não é um estado — é o mês em que "entra" no churn. Menores de 8 anos têm maior churn pois a conta é gerenciada quase exclusivamente pelo LG, com baixíssimo engajamento próprio.
+> **Definition**: soft churn is the **one-time event** in which a customer completes 4 consecutive months of inactivity (having previously been active). It is not a state — it is the month in which the customer "enters" churn. Children under 8 have higher churn because the account is managed almost exclusively by the LG, with very low self-engagement.
 
 ---
 
-## ⭐ Satisfação — NPS
+## ⭐ Satisfaction — NPS
 
-| Grupo | rNPS | Detalhes |
+| Group | rNPS | Details |
 |---|---|---|
-| U18 ativos | **61,1** | Excelente (>50 = excelente) |
-| Graduados | **69,4** | +8 pts vs U18 ativos |
+| Active U18s | **61.1** | Excellent (>50 = excellent) |
+| Graduates | **69.4** | +8 pts vs active U18s |
 
-### Distribuição promotores/neutros/detratores (U18, mar/2026)
-- Promotores: **74,1%**
-- Neutros: 12,8%
-- Detratores: 13,1%
-- Base de respondentes: ~62k/mês
+### Promoter/neutral/detractor breakdown (U18, Mar/2026)
+- Promoters: **74.1%**
+- Neutrals: 12.8%
+- Detractors: 13.1%
+- Respondent base: ~62k/month
 
-> **O que significa**: rNPS de 61 é alto para um produto financeiro. O salto de 8 pts na graduação sugere que clientes ficam ainda mais satisfeitos ao migrar para o produto adulto — bom sinal de fidelidade.
+> **What it means**: an rNPS of 61 is high for a financial product. The 8-point jump at graduation suggests customers become even more satisfied when migrating to the adult product — a good signal of loyalty.
 
-### ⚠️ Limitações do rNPS para U18 (contexto North Star Revamp)
+### ⚠️ rNPS limitations for U18 (North Star Revamp context)
 
-O rNPS **não é um indicador confiável de lealdade para este segmento**. Evidências internas e externas apontam para falhas estruturais:
+The rNPS **is not a reliable loyalty indicator for this segment**. Internal and external evidence points to structural flaws:
 
-- **Correlação quase nula com comportamento**: r = 0,09 entre rNPS e PBR — o NPS explica menos de 1% da variação em principalidade. Um cliente promotor tem a mesma probabilidade de usar o Nubank como banco principal que um detrator.
-- **Não-compreensão da pergunta**: ~24% dos detratores relataram não entender o que estava sendo perguntado. O enunciado pressupõe capacidade de avaliar e recomendar um banco — algo que muitos menores não conseguem fazer de forma significativa.
-- **Viés geracional (Gen Z)**: adolescentes sistematicamente dão notas mais baixas em surveys de lealdade em relação a adultos, independente da satisfação real (Qualtrics XM, 2022; Bain PRISM, confirmado). O benchmark de rNPS foi construído para adultos.
-- **Inadequação cognitiva para menores de 13 anos**: a pergunta foi enviada a clientes de 9 anos, que carecem de desenvolvimento cognitivo para avaliar lealdade bancária.
+- **Near-zero correlation with behavior**: r = 0.09 between rNPS and PBR (Primary Bank by Revenue) — NPS explains less than 1% of the variation in Primary bank status. A promoter customer has the same probability of using Nubank as their primary bank as a detractor.
+- **Question comprehension failure**: ~24% of detractors reported not understanding what was being asked. The question assumes the ability to evaluate and recommend a bank — something many minors cannot meaningfully do.
+- **Generational bias (Gen Z)**: teenagers systematically give lower scores on loyalty surveys compared to adults, regardless of actual satisfaction (Qualtrics XM, 2022; Bain PRISM, confirmed). The rNPS benchmark was built for adults.
+- **Cognitive inadequacy for under-13s**: the question was sent to 9-year-old customers, who lack the cognitive development to evaluate bank loyalty.
 
-**Decisão**: o rNPS será substituído por um **modelo de propensão a PBR** (score comportamental baseado em transações, produtos ativos e engajamento) como North Star do segmento. Dados comportamentais têm maior poder preditivo e não dependem de auto-avaliação.
+**Decision**: rNPS will be replaced by a **propensity-to-PBR model** (PBR = Primary Bank by Revenue — a behavioral score based on transactions, active products, and engagement) as the segment's North Star. Behavioral data has greater predictive power and does not depend on self-assessment.
 
 ---
 
-## 🏦 Principalidade (PBR / PBA)
+## 🏦 Primary Bank Status (PBR / PBA)
 
-Principalidade mede se o Nubank é o **banco principal** do cliente — ou seja, o banco onde ele concentra suas transações e saldo. É o indicador mais importante de fidelidade real, porque reflete comportamento, não intenção declarada.
+Primary bank status measures whether Nubank is the customer's **primary bank** — i.e., the bank where they concentrate their transactions and balance. It is the most important indicator of real loyalty, because it reflects behavior, not stated intent.
 
-Para o segmento U18, a principalidade é medida **após a graduação**: o menor ainda não tem renda própria nem cartão de crédito próprio, então o comportamento pré-18 é limitado. O que o segmento controla é o quanto o cliente chega na graduação engajado e habituado ao Nubank — o que influencia diretamente a probabilidade de ele adotar o Nubank como banco principal ao virar adulto.
+For the U18 segment, Primary bank status is measured **after graduation**: minors do not yet have their own income or credit card, so pre-18 behavior is limited. What the segment controls is how engaged and accustomed to Nubank the customer is at the time of graduation — which directly influences the probability of them adopting Nubank as their primary bank when they become an adult.
 
-| Métrica | Valor | Referência |
+| Metric | Value | Reference |
 |---|---|---|
-| PBR graduados | **46,6%** | mar/2026 |
-| PBA graduados | **48,2%** | mar/2026 |
-| PBR D+90 por cohort (recente) | **~35–38%** | cohorts out–dez/2025 |
+| PBR Graduates | **46.6%** | Mar/2026 |
+| PBA Graduates | **48.2%** | Mar/2026 |
+| PBR D+90 by cohort (recent) | **~35–38%** | Oct–Dec/2025 cohorts |
 
-> Quase metade dos graduados já usa o Nubank como banco principal — resultado diretamente influenciado pelo engajamento durante a fase U18. O modelo de propensão a PBR (North Star Revamp) foi criado para identificar, ainda durante a fase U18, quais clientes têm maior chance de se tornarem banco principal ao graduar.
+> Almost half of Graduates already use Nubank as their primary bank — a result directly influenced by engagement during the U18 phase. The propensity-to-PBR model (North Star Revamp) was created to identify, while still in the U18 phase, which customers have the highest probability of becoming primary bank upon graduation.
 
 ---
 
-## 📦 Produtos e Engajamento
+## 📦 Products and Engagement
 
-O portfólio de produtos disponíveis para U18 é limitado por regulação: menores não podem ter cartão de crédito próprio nem tomar crédito. Os produtos disponíveis são conta de pagamento (débito, PIX, transferências) e investimentos (Caixinhas). O cartão de crédito aparece nas métricas como um produto do responsável legal — é o LG que tem o CC, e o menor usa como adicional.
+The product portfolio available to U18s is limited by regulation: minors cannot have their own credit card or take on credit. The available products are a payment account (debit, PIX, transfers) and investments (Savings Boxes (Caixinhas)). The credit card appears in metrics as a Legal Guardian's product — the LG holds the CC, and the minor uses it as an additional cardholder.
 
-**Caixinhas** são o produto-âncora do segmento: 40% de adoção significa que 4 em cada 10 U18s têm dinheiro guardado no Nubank — um nível de engajamento financeiro expressivo para esse público e um forte indicador de que o cliente está usando o Nubank como referência financeira, não só como conta de mesada.
+**Caixinhas** are the segment's anchor product: 40% adoption means 4 out of every 10 U18s have money saved at Nubank — a significant level of financial engagement for this audience and a strong indicator that the customer is using Nubank as a financial reference, not just as an allowance account.
 
-| Produto | Métrica | Valor | Referência |
+| Product | Metric | Value | Reference |
 |---|---|---|---|
-| Caixinhas | Adoção | **39,8%** dos U18 | mar/2026 |
-| Caixinhas | AUC total | **R$765,9MM** | mar/2026 |
-| Cartão de crédito (via LG) | Adoção | **7,5%** dos U18 | mar/2026 |
-| Cartão de crédito | PV mensal | **R$238,8MM** | mar/2026 |
-| PIX | Portabilidade de chave/mês | **~18,3k clientes (0,29%)** | mar/2026 |
-| Gastos totais | Ticket médio | **R$575,72/cliente ativo** | mar/2026 |
+| Caixinhas | Adoption | **39.8%** of U18s | Mar/2026 |
+| Caixinhas | Total AUC | **R$765.9MM** | Mar/2026 |
+| Credit card (via LG) | Adoption | **7.5%** of U18s | Mar/2026 |
+| Credit card | Monthly PV | **R$238.8MM** | Mar/2026 |
+| PIX | Key portability/month | **~18.3k customers (0.29%)** | Mar/2026 |
+| Total spend | Average ticket | **R$575.72/active customer** | Mar/2026 |
 
 ---
 
-## 🧬 Demográficos
+## 🧬 Demographics
 
-Uma particularidade importante do segmento: **tier e income segment de U18 não são próprios do menor — são herdados do responsável legal (LG)**. Isso ocorre porque menores não têm renda própria nem histórico financeiro para segmentação direta. Na prática, um adolescente filho de um LG Ultravioleta é classificado como Ultravioleta no sistema, mesmo que ele próprio não tenha qualquer produto de alta renda.
+An important characteristic of this segment: **the Tier and income segment of U18s are not their own — they are inherited from the Legal Guardian (LG)**. This occurs because minors have no independent income or financial history for direct segmentation. In practice, a teenager whose LG is Ultravioleta is classified as Ultravioleta in the system, even if they themselves have no high-income products.
 
-Isso significa que a distribuição socioeconômica da base U18 **reflete a base adulta do Nubank** — e explica por que a base U18 é tão concentrada em mass market: o Nubank tem predominância em clientes de renda média/baixa no Brasil.
+This means that the socioeconomic distribution of the U18 base **reflects Nubank's adult base** — and explains why the U18 base is so concentrated in Mass Market: Nubank has a predominance of middle/lower-income customers in Brazil.
 
-### Tier (mar/2026)
+### Tier (Mar/2026)
 
-A base U18 é quase inteiramente roxinho — o tier de entrada. Menos de 2% tem tier elevado via LG.
+The U18 base is almost entirely Roxinho — the entry-level tier. Less than 2% has an elevated tier via their LG.
 
-| Tier | % da base U18 |
+| Tier | % of U18 base |
 |---|---|
-| Roxinho | **98,2%** |
-| Nubank Mais | 0,9% |
-| Ultravioleta | 0,9% |
+| Roxinho | **98.2%** |
+| Nubank Mais | 0.9% |
+| Ultravioleta | 0.9% |
 
-### Income Segment (mar/2026)
+### Income Segment (Mar/2026)
 
-Concentração expressiva em mass market, consistente com o perfil socioeconômico da base adulta do Nubank no Brasil.
+Strong concentration in Mass Market, consistent with the socioeconomic profile of Nubank's adult base in Brazil.
 
-| Income Segment | % da base U18 |
+| Income Segment | % of U18 base |
 |---|---|
-| Mass Market | **90,8%** |
-| Super Core | 6,8% |
-| High Income | 2,4% |
+| Mass Market | **90.8%** |
+| Super Core | 6.8% |
+| High Income | 2.4% |
 
-### Gênero
+### Gender
 
-> ⚠️ Dataset de gênero ainda não mapeado no catálogo. Não foi identificada uma tabela ETL canônica com essa informação para clientes U18. A validar via Glean ou com o squad de data.
+> ⚠️ Gender dataset not yet mapped in the catalog. No canonical ETL table with this information for U18 customers has been identified. To be validated via Glean or with the data squad.
 
-### Distribuição Geográfica (UF)
+### Geographic Distribution (State)
 
-A distribuição geográfica segue o padrão da base adulta do Nubank, com concentração nos estados mais populosos do Sudeste e Nordeste. A query de validação requer tratamento especial da tabela de endereço (formato chave-valor) — valores a confirmar.
+The geographic distribution follows the pattern of Nubank's adult base, with concentration in the most populous states in the Southeast and Northeast. The validation query requires special handling of the address table (key-value format) — values to be confirmed.
 
-_Top UFs esperados: SP, RJ, MG, BA, RS — alinhado com a base geral Nubank._
+_Top states expected: SP, RJ, MG, BA, RS — aligned with the general Nubank base._
 
-### Device e Plataforma
+### Device and Platform
 
-Predominância Android esperada (~75–80%), alinhada com a base geral do Nubank no Brasil. Distribuição por fabricante e modelo ainda a validar — nomes de colunas do dataset `customer_device_aggregation_monthly` precisam ser confirmados via Databricks.
+Android predominance expected (~75–80%), aligned with Nubank's general base in Brazil. Distribution by manufacturer and model still to be validated — column names in the `customer_device_aggregation_monthly` dataset need to be confirmed via Databricks.
 
 ---
 
-## 👨‍👩‍👧 Responsáveis Legais (LGs)
+## 👨‍👩‍👧 Legal Guardians / LG
 
-Todo cliente U18 precisa de um responsável legal (LG) para abrir conta — é uma exigência regulatória. O LG é tipicamente pai, mãe ou tutor, e é quem consente com a abertura da conta e pode gerenciá-la. Isso cria uma dinâmica única: a conta do menor é sempre vinculada a um adulto que já é (ou pode se tornar) cliente do Nubank.
+Every U18 customer needs a Legal Guardian (LG) to open an account — it is a regulatory requirement. The LG is typically a parent or guardian, and is the one who consents to opening the account and can manage it. This creates a unique dynamic: the minor's account is always linked to an adult who already is (or may become) a Nubank customer.
 
-Isso tem implicações analíticas importantes: o LG é a ponte entre o U18 e o produto adulto. Quando o menor gradua, o relacionamento do LG com o Nubank influencia a adoção de produtos pós-graduação. Além disso, como mencionado na seção de demográficos, tier e income segment do U18 são herdados do LG.
+This has important analytical implications: the LG is the bridge between the U18 and the adult product. When the minor graduates, the LG's relationship with Nubank influences the adoption of products post-graduation. Additionally, as mentioned in the demographics section, the U18's Tier and income segment are inherited from the LG.
 
-| Métrica | Valor |
+| Metric | Value |
 |---|---|
-| LGs únicos histórico total | ~7,5MM |
-| LGs únicos ativos (estimativa) | ~5,7MM |
-| U18s com múltiplos LGs | ~21–22k (casais separados, tipicamente) |
-| U18s sem LG ativo | ~1.384 (casos extremamente raros) |
+| Unique LGs total historical | ~7.5MM |
+| Unique active LGs (estimate) | ~5.7MM |
+| U18s with multiple LGs | ~21–22k (separated couples, typically) |
+| U18s with no active LG | ~1,384 (extremely rare cases) |
 
 ---
 
-## 🎓 Graduados
+## 🎓 Graduates
 
-Graduados são ex-U18s que completaram 18 anos e migraram automaticamente para o segmento adulto. É a cohort mais estratégica do segmento: são clientes que cresceram com o Nubank, já conhecem o produto profundamente e chegam à vida adulta financeira com o Nubank como referência.
+Graduates are former U18s who turned 18 and automatically migrated to the adult segment. They are the segment's most strategic cohort: customers who grew up with Nubank, already know the product deeply, and enter adult financial life with Nubank as their reference.
 
-O comportamento pós-graduação é o principal indicador de sucesso do segmento U18. Um graduado com alta principalidade (PBR) confirma que a jornada U18 cumpriu seu papel. Por isso, o North Star Revamp mede o impacto do U18 pela **propensão a PBR** dos graduados, não pelo NPS durante a fase menor.
+Post-graduation behavior is the primary indicator of the U18 segment's success. A graduate with high Primary bank status (PBR) confirms that the U18 journey fulfilled its purpose. For this reason, the North Star Revamp measures the U18 segment's impact through **propensity to PBR** among Graduates, not by NPS during the underage phase.
 
-| Métrica | Valor | Referência |
+| Metric | Value | Reference |
 |---|---|---|
-| Graduados com CC | **668k** | mar/2026 |
-| Total de graduados na base | **[a validar via SQL]** | — |
-| Crescimento graduates_w_cc | **+154% em 6 meses** | out/25→mar/26 |
-| rNPS graduados | 69,4 | ver seção NPS |
-| PBR graduados | 46,6% | ver seção Principalidade |
+| Graduates with CC | **668k** | Mar/2026 |
+| Total Graduates in the base | **[to be validated via SQL]** | — |
+| Growth graduates_w_cc | **+154% in 6 months** | Oct/25→Mar/26 |
+| rNPS Graduates | 69.4 | see NPS section |
+| PBR Graduates | 46.6% | see Primary bank status section |
 
-> **Nota**: `graduates_w_cc` conta apenas graduados com cartão de crédito ativo — é um subconjunto. O total real de graduados na base é maior. Para consultar: `SELECT COUNT(DISTINCT customer__id) FROM br__dataset.monthly_underage_customers WHERE is__underage = FALSE AND graduation_month IS NOT NULL AND month = LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))`.
+> **Note**: `graduates_w_cc` counts only Graduates with an active credit card — it is a subset. The actual total number of Graduates in the base is higher. To query: `SELECT COUNT(DISTINCT customer__id) FROM br__dataset.monthly_underage_customers WHERE is__underage = FALSE AND graduation_month IS NOT NULL AND month = LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))`.
 
 ---
 
-## 🚨 Fraude
+## 🚨 Fraud
 
-O perfil de fraude do segmento U18 é heterogêneo por faixa etária. Adolescentes de 13–17 anos têm taxa de fraude significativamente maior que crianças menores — a hipótese é que têm maior autonomia para executar transações, maior exposição social a esquemas de fraude (especialmente via redes sociais) e menor percepção de risco.
+The fraud profile of the U18 segment is heterogeneous by age group. Teenagers aged 13–17 have a significantly higher fraud rate than younger children — the hypothesis is that they have greater autonomy to execute transactions, greater social exposure to fraud schemes (especially via social media), and lower risk perception.
 
-O risco de mule account (conta usada como intermediária em esquemas de lavagem) é uma ameaça específica desse público: adolescentes podem ser cooptados por terceiros para "emprestar" a conta sem entender as consequências.
+The risk of mule accounts (accounts used as intermediaries in money laundering schemes) is a specific threat for this audience: teenagers can be recruited by third parties to "lend" their account without understanding the consequences.
 
-| Métrica | Valor | Referência |
+| Metric | Value | Reference |
 |---|---|---|
-| Taxa de fraude geral (0–17) | **0,65%** | mar/2026 |
-| Taxa 13–17 anos | **1,42%** | mar/2026 |
-| Taxa 0–12 anos | 0,41% | mar/2026 |
-| Mule accounts identificados/mês | **~817 clientes (0,013%)** | mar/2026 |
+| Overall fraud rate (0–17) | **0.65%** | Mar/2026 |
+| Rate 13–17 years | **1.42%** | Mar/2026 |
+| Rate 0–12 years | 0.41% | Mar/2026 |
+| Mule accounts identified/month | **~817 customers (0.013%)** | Mar/2026 |
 
-> Adolescentes de 13–17 anos têm taxa de fraude 3,5x maior que crianças de 0–12. Apesar do volume absoluto ser pequeno em relação à base total, é um risco operacional relevante pelo perfil de vulnerabilidade do público.
+> Teenagers aged 13–17 have a fraud rate 3.5x higher than children aged 0–12. Although the absolute volume is small relative to the total base, it is an operationally relevant risk given the vulnerability profile of this audience.
 
 ---
 
-## 🔑 Métricas-chave e o que significam
+## 🔑 Key Metrics and What They Mean
 
-| Métrica | O que mede | Sinal positivo |
+| Metric | What it measures | Positive signal |
 |---|---|---|
-| **rNPS** | Satisfação relacional (promotores − detratores) | > 50; U18 = 61, graduados = 69 |
-| **Soft churn** | % que ficou 4 meses inativo tendo sido ativo | < 0,3%; estável = bom |
-| **PBR** | % que usa Nu como banco principal | > 40% em graduados = bom |
-| **Adoção caixinhas** | % U18 com pelo menos 1 caixinha ativa | ~40%; indicador de engajamento financeiro |
-| **PV CC** | Volume de compras no cartão vinculado ao LG | Crescimento = U18 usando o produto |
-| **Ticket médio** | Gasto médio por cliente ativo no mês | Indica profundidade de uso |
-| **Graduações/mês** | Volume de clientes saindo do segmento | ~108k/mês — fluxo constante de saída |
-| **Releases/mês** | Volume de novos clientes entrando | ~254k/mês — crescimento saudável |
+| **rNPS** | Relational satisfaction (promoters − detractors) | > 50; U18 = 61, Graduates = 69 |
+| **Soft churn** | % who were inactive for 4 months after being active | < 0.3%; stable = good |
+| **PBR** | % using Nu as primary bank | > 40% among Graduates = good |
+| **Caixinhas adoption** | % of U18s with at least 1 active Caixinha | ~40%; financial engagement indicator |
+| **CC PV** | Purchase volume on card linked to LG | Growth = U18 using the product |
+| **Average ticket** | Average spend per active customer in the month | Indicates depth of usage |
+| **Graduations/month** | Volume of customers leaving the segment | ~108k/month — constant outflow |
+| **Releases/month** | Volume of new customers joining | ~254k/month — healthy growth |
 
 ---
 
-## 📊 Tabelas de output do segmento (North Star Revamp)
+## 📊 Segment output tables (North Star Revamp)
 
-Geradas mensalmente pelo notebook `[2025-12][Updated] QuickSight Segments Monitoring Base Dataset.ipynb`:
+Generated monthly by the notebook `[2025-12][Updated] QuickSight Segments Monitoring Base Dataset.ipynb`:
 
-| Tabela | O que contém |
+| Table | Contents |
 |---|---|
-| `usr.under18.2025_h2_okrs_kpis_grouped_dataset` | KPIs mensais agregados (U18 + graduados) — alimenta dashboards |
-| `usr.under18.2025_h2_okrs_kpis_baseline_dataset` | Granular por cliente × mês |
-| `usr.under18.overview_segments_grouped_dataset_overall` | KPIs por tier / income segment / faixa etária |
-| `usr.under18.fraud_rate_dataset` | Taxa de fraude por faixa etária |
+| `usr.under18.2025_h2_okrs_kpis_grouped_dataset` | Aggregated monthly KPIs (U18 + Graduates) — feeds dashboards |
+| `usr.under18.2025_h2_okrs_kpis_baseline_dataset` | Granular per customer × month |
+| `usr.under18.overview_segments_grouped_dataset_overall` | KPIs by Tier / income segment / age group |
+| `usr.under18.fraud_rate_dataset` | Fraud rate by age group |

@@ -1,170 +1,170 @@
 ---
 name: u18-dataset-catalog
 description: >
-  Catálogo centralizado de datasets do segmento Under 18 (U18) da Nubank.
-  Use esta skill SEMPRE que o usuário pedir para fazer análises de dados, relatórios,
-  explorar dados de clientes menores de idade, métricas de produto, engajamento,
-  principalidade, churn, fraude ou qualquer tarefa que envolva dados do segmento U18.
-  Antes de qualquer ação com dados, consulte este catálogo para identificar quais
-  datasets usar, qual tabela ETL acessar e como utilizá-los corretamente.
-  Comando direto: /u18-dataset-catalog
-  Gatilhos: "analisa os dados de", "quais dados temos sobre", "me mostra o dataset",
-  "carrega os dados", "faz um relatório de", "explora os dados", "quero ver métricas de",
-  "como está o churn", "principalidade dos graduados", "taxa de fraude U18".
+  Centralized dataset catalog for the Under 18 (U18) segment at Nubank.
+  Use this skill WHENEVER the user asks to perform data analysis, reports,
+  explore data on underage customers, product metrics, engagement,
+  primary bank status, churn, fraud, or any task involving U18 segment data.
+  Before any data action, consult this catalog to identify which
+  datasets to use, which ETL table to access, and how to use them correctly.
+  Direct command: /u18-dataset-catalog
+  Triggers: "analyze the data on", "what data do we have about", "show me the dataset",
+  "load the data", "run a report on", "explore the data", "I want to see metrics on",
+  "what does churn look like", "primary bank status of graduates", "U18 fraud rate".
 compatibility:
   tools:
-    - databricks-nubank-sql (MCP) — para consultar tabelas ETL via SQL
-    - databricks-notebooks (MCP) — para executar notebooks Databricks
+    - databricks-nubank-sql (MCP) — to query ETL tables via SQL
+    - databricks-notebooks (MCP) — to run Databricks notebooks
 ---
 
-# Dataset Catalog Skill — Segmento Under 18
+# Dataset Catalog Skill — Under 18 Segment
 
-## Objetivo
+## Objective
 
-Esta skill existe para que o Claude saiba, antes de qualquer análise ou tarefa com dados,
-**quais datasets existem no segmento U18**, **qual tabela ETL usar no Databricks** e
-**em que situações cada um deve ser consultado**.
+This skill exists so that Claude knows, before any analysis or data task,
+**which datasets exist in the U18 segment**, **which ETL table to use in Databricks**, and
+**in which situations each one should be consulted**.
 
-O catálogo cobre datasets de ownership do squad U18 (repositório `nubank/itaipu`),
-tabelas `br__dataset`, `br__core` e as tabelas de output do projeto North Star Revamp (`usr.under18`).
+The catalog covers datasets owned by the U18 squad (repository `nubank/itaipu`),
+`br__dataset`, `br__core` tables, and the output tables from the North Star Revamp project (`usr.under18`).
 
 ---
 
-## Apresentação inicial
+## Initial presentation
 
-Quando a skill for invocada — via `/u18-dataset-catalog`, por gatilho natural ou pergunta direta — siga este fluxo **antes de exibir o menu**:
+When the skill is invoked — via `/u18-dataset-catalog`, a natural trigger, or a direct question — follow this flow **before displaying the menu**:
 
-### PASSO 0 — Verificação de ambiente (obrigatório na abertura)
+### STEP 0 — Environment check (required on startup)
 
-Verifique silenciosamente o status de cada dependência e exiba o resultado **antes do menu**:
+Silently verify the status of each dependency and display the result **before the menu**:
 
-**O que verificar e como:**
+**What to check and how:**
 
-Esta skill depende de **um único recurso externo** para funcionar com 100% das capacidades: acesso ao Databricks SQL para rodar queries ao vivo. Tudo o mais (arquivos do catálogo, perguntas validadas, overview em cache) funciona localmente sem nenhuma configuração.
+This skill depends on **a single external resource** to function at 100% capacity: access to Databricks SQL to run live queries. Everything else (catalog files, validated questions, cached overview) works locally without any configuration.
 
-Verifique os dois itens abaixo na ordem:
+Check the two items below in order:
 
-**1. MCP do Databricks (`databricks-notebooks`):**
-Tente chamar `execute_sql` com `SELECT 1`. Observe o tipo de erro:
-- Ferramenta executou → MCP está carregado ✅
-- Erro "tool not found" ou similar → MCP não está carregado na sessão ❌
-- Qualquer outro erro (ex: falta warehouse_id) → MCP carregado, mas precisa de configuração ⚠️
+**1. Databricks MCP (`databricks-notebooks`):**
+Try calling `execute_sql` with `SELECT 1`. Observe the error type:
+- Tool executed → MCP is loaded ✅
+- Error "tool not found" or similar → MCP is not loaded in the session ❌
+- Any other error (e.g. missing warehouse_id) → MCP loaded, but needs configuration ⚠️
 
 **2. warehouse_id:**
-Se o MCP está carregado (✅ ou ⚠️), verifique se um warehouse_id foi informado nesta sessão:
-- Sim → ✅
-- Não → ❌ (bloqueador para rodar queries)
+If the MCP is loaded (✅ or ⚠️), check whether a warehouse_id was provided in this session:
+- Yes → ✅
+- No → ❌ (blocker for running queries)
 
 ---
 
-**Exiba sempre a mensagem de boas-vindas primeiro:**
+**Always display the welcome message first:**
 
 ```
-Bem-vind@ ao U18 Dataset Catalog! 👋
+Welcome to the U18 Dataset Catalog! 👋
 
-Antes de começar, vou verificar rapidinho se o ambiente
-está pronto para queries ao vivo.
+Before we start, let me quickly check if the environment
+is ready for live queries.
 ```
 
-Em seguida, exiba o checklist com o status real detectado:
+Then display the checklist with the actual detected status:
 
 ```
-⚙️ Verificando ambiente...
+⚙️ Checking environment...
 
-  MCP Databricks SQL   ✅ / ⚠️ / ❌
+  Databricks SQL MCP   ✅ / ⚠️ / ❌
   SQL Warehouse ID     ✅ / ❌
 ```
 
 ---
 
-**Se ambos ✅:** exiba `Tudo certo, vamos lá! 🎉` e prossiga para o menu.
+**If both ✅:** display `All good, let's go! 🎉` and proceed to the menu.
 
-**Se MCP ✅ mas warehouse_id ❌:**
+**If MCP ✅ but warehouse_id ❌:**
 ```
-Quase lá! O Databricks está conectado — só falta o warehouse_id
-para eu conseguir rodar as queries.
+Almost there! Databricks is connected — I just need the warehouse_id
+to be able to run queries.
 
-Para encontrar o seu:
-  1. Acesse o Databricks workspace do Nubank
-  2. Menu lateral → SQL → SQL Warehouses
-  3. Clique no warehouse que você usa normalmente
-  4. Aba "Connection details" → copie o trecho após /sql/1.0/warehouses/
-     Exemplo: /sql/1.0/warehouses/abc123  →  ID = abc123
+To find yours:
+  1. Go to the Nubank Databricks workspace
+  2. Left menu → SQL → SQL Warehouses
+  3. Click the warehouse you normally use
+  4. "Connection details" tab → copy the part after /sql/1.0/warehouses/
+     Example: /sql/1.0/warehouses/abc123  →  ID = abc123
 
-Me passa o ID e já configuramos. Ou continue sem — o overview
-usará dados em cache com a data do último acesso.
+Share the ID and we'll configure it. Or continue without it — the overview
+will use cached data with the date of the last access.
 
-Continuar sem o ID? [s/n]
-```
-
-**Se MCP ❌ (não carregado):**
-```
-O MCP do Databricks não está carregado nesta sessão.
-Sem ele as queries ficam bloqueadas e o overview usará dados em cache.
-
-Para ativar:
-  1. Abra ~/.claude/settings.json
-  2. Confirme que "databricks-notebooks" aparece em "mcpServers"
-  3. Reinicie o Claude Code
-
-Se ainda não configurou o MCP, consulte references/github-mcp-setup.md
-ou peça ajuda ao time de plataforma do Nubank.
-
-Continuar assim mesmo? [s/n]
+Continue without the ID? [y/n]
 ```
 
-**Em qualquer caso**, se o usuário optar por continuar sem resolver, prossiga para o menu normalmente — a skill funciona com dados em cache.
+**If MCP ❌ (not loaded):**
+```
+The Databricks MCP is not loaded in this session.
+Without it, queries are blocked and the overview will use cached data.
+
+To activate:
+  1. Open ~/.claude/settings.json
+  2. Confirm that "databricks-notebooks" appears under "mcpServers"
+  3. Restart Claude Code
+
+If you haven't configured the MCP yet, see references/github-mcp-setup.md
+or ask the Nubank platform team for help.
+
+Continue anyway? [y/n]
+```
+
+**In any case**, if the user chooses to continue without resolving, proceed to the menu normally — the skill works with cached data.
 
 ---
 
-Após a verificação (e eventual setup), exiba o menu principal:
+After the check (and any setup), display the main menu:
 
 ```
 📊 U18 Dataset Catalog — Nubank
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-[0]  📋  Overview completo do segmento U18
-[1]  🔍  Explorar dados por categoria
-[2]  ❓  O que essa skill pode fazer?
+[0]  📋  Full U18 segment overview
+[1]  🔍  Explore data by category
+[2]  ❓  What can this skill do?
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💡 Número ou pergunta direta
+💡 Number or direct question
 ```
 
-### Se o usuário escolher [?] — O que essa skill pode fazer?
+### If the user chooses [?] — What can this skill do?
 
-Responda com uma explicação curta e direta:
-
----
-**Esta skill é um catálogo de dados do segmento U18 do Nubank.** Com ela você pode:
-
-- **Ver um overview do segmento** — perfil da base, métricas-chave, comportamento e contexto, sempre com dados frescos do Databricks
-- **Explorar por categoria** — escolha um tema (churn, NPS, principalidade, fraude, etc.) e veja as perguntas já testadas com as queries certas
-- **Fazer perguntas em linguagem natural** — "qual o rNPS dos U18 esse mês?", "quantos graduaram em março?" — a skill identifica o dataset certo e executa a query
-- **Descobrir qual tabela ETL usar** — para qualquer análise do segmento, consulte o catálogo antes de escrever SQL
-- **Manter o conhecimento atualizado** — sempre que o Databricks estiver disponível, os dados são buscados ao vivo
-
-O catálogo cobre **43 perguntas validadas** em **11 categorias**, além de um inventário completo de datasets com lógicas de uso, campos principais e alertas de precisão.
+Respond with a short, direct explanation:
 
 ---
+**This skill is a data catalog for the Nubank U18 segment.** With it you can:
 
-Após exibir, volte ao menu principal.
+- **See a segment overview** — base profile, key metrics, behavior and context, always with fresh data from Databricks
+- **Explore by category** — choose a topic (churn, NPS, primary bank status, fraud, etc.) and see already-tested questions with the correct queries
+- **Ask questions in natural language** — "what is the U18 rNPS this month?", "how many graduated in March?" — the skill identifies the right dataset and runs the query
+- **Discover which ETL table to use** — for any segment analysis, consult the catalog before writing SQL
+- **Keep knowledge up to date** — whenever Databricks is available, data is fetched live
 
-### Se o usuário escolher [0] — Overview completo
+The catalog covers **43 validated questions** across **11 categories**, plus a complete dataset inventory with usage logic, key fields, and accuracy alerts.
 
-O overview **sempre deve refletir dados atuais**. Siga este fluxo obrigatório:
+---
 
-1. **Leia `references/overview.md`** para carregar a estrutura, contexto e definições
-2. **Busque os números frescos no Databricks** rodando as queries abaixo antes de apresentar
-   — nunca apresente os valores armazenados no arquivo como se fossem atuais
-3. **Apresente o briefing de forma conversacional** — não despeje o arquivo bruto;
-   use os dados frescos para construir uma narrativa fluida com os números do mês fechado mais recente
-4. **Atualize `references/overview.md`** com os novos valores após apresentar,
-   para que o arquivo sirva de fallback caso o Databricks esteja indisponível
-5. Ao final, ofereça a opção de aprofundar em qualquer categoria via o menu [1–11]
+After displaying, return to the main menu.
 
-**Queries obrigatórias para atualizar o overview** (rodar na ordem, mês = `LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))`):
+### If the user chooses [0] — Full overview
+
+The overview **must always reflect current data**. Follow this mandatory flow:
+
+1. **Read `references/overview.md`** to load the structure, context, and definitions
+2. **Fetch fresh numbers from Databricks** by running the queries below before presenting
+   — never present values stored in the file as if they were current
+3. **Present the briefing conversationally** — do not dump the raw file;
+   use the fresh data to build a fluid narrative with numbers from the most recent closed month
+4. **Update `references/overview.md`** with the new values after presenting,
+   so the file serves as a fallback if Databricks is unavailable
+5. At the end, offer the option to dive deeper into any category via menu [1–11]
+
+**Mandatory queries to update the overview** (run in order, month = `LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))`):
 
 ```sql
--- [1] Base, releases e graduações
+-- [1] Base, releases, and graduations
 SELECT
   (SELECT COUNT(DISTINCT customer__id) FROM br__dataset.underage_current_snapshot) AS u18_ativos,
   SUM(CASE WHEN release_month = LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1)) THEN 1 ELSE 0 END) AS releases_mes,
@@ -172,7 +172,7 @@ SELECT
 FROM br__dataset.monthly_underage_customers
 WHERE month = LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))
 
--- [2] KPIs agregados do mês fechado
+-- [2] Aggregated KPIs for the closed month
 SELECT total_underages, graduates_w_cc, underage_rnps, graduates_rnps,
        underage_soft_churn, underage_hard_churn,
        graduates_pbr * 100 AS pbr_pct, graduates_pba * 100 AS pba_pct,
@@ -182,7 +182,7 @@ SELECT total_underages, graduates_w_cc, underage_rnps, graduates_rnps,
 FROM usr.under18.2025_h2_okrs_kpis_grouped_dataset
 WHERE month = LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))
 
--- [3] Distribuição por faixa etária
+-- [3] Distribution by age group
 SELECT customer_age_group,
        COUNT(DISTINCT customer__id) AS total,
        ROUND(COUNT(DISTINCT customer__id) * 100.0 / SUM(COUNT(DISTINCT customer__id)) OVER (), 1) AS pct
@@ -190,159 +190,159 @@ FROM br__dataset.underage_current_snapshot
 GROUP BY 1 ORDER BY 2 DESC
 ```
 
-Se o Databricks estiver indisponível, use os valores armazenados em `overview.md` sinalizando
-claramente a data de referência: _"⚠️ Dados de referência — mês fechado mais recente disponível: [mês]"_.
+If Databricks is unavailable, use the values stored in `overview.md`, clearly indicating
+the reference date: _"⚠️ Reference data — most recent available closed month: [month]"_.
 
-### Se o usuário escolher [1] — Explorar por categoria
+### If the user chooses [1] — Explore by category
 
-Apresente o submenu de categorias:
+Display the category submenu:
 
 ```
-📊 U18 Dataset Catalog — Explorar por categoria
+📊 U18 Dataset Catalog — Explore by category
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- [1]  👤  Base de clientes U18
+ [1]  👤  U18 customer base
  [2]  📉  Churn
- [3]  ⭐  NPS / Satisfação
- [4]  🏦  Principalidade (PBR / PBA)
- [5]  📦  Produtos e Features
- [6]  💸  Transferências
- [7]  👨‍👩‍👧  Responsáveis Legais
- [8]  🚨  Fraude
- [9]  📈  OKRs e KPIs
-[10]  🧬  Demográficos
-[11]  🎓  Graduados
+ [3]  ⭐  NPS / Satisfaction
+ [4]  🏦  Primary bank status (PBR / PBA)
+ [5]  📦  Products and Features
+ [6]  💸  Transfers
+ [7]  👨‍👩‍👧  Legal Guardians / LG
+ [8]  🚨  Fraud
+ [9]  📈  OKRs and KPIs
+[10]  🧬  Demographics
+[11]  🎓  Graduates
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💡 Número ou pergunta direta
+💡 Number or direct question
 ```
 
-Quando o usuário escolher uma categoria:
+When the user chooses a category:
 
-1. Liste as perguntas validadas daquela categoria a partir de **`references/validated-questions.md`**
-   (perguntas com query verificada e aprovada pela usuária — fonte primária do menu)
-2. Se houver perguntas adicionais em **`references/faq.md`** que não estejam no arquivo acima,
-   inclua-as como opções secundárias sinalizadas com _(validado via Databricks)_
-3. Pergunte qual o usuário quer executar ou se prefere adaptar para um contexto diferente
-4. Execute e responda sempre com as seções **🧠 Racional** e **🎯 Precisão** ao final
+1. List the validated questions for that category from **`references/validated-questions.md`**
+   (questions with a query verified and approved by the user — primary source for the menu)
+2. If there are additional questions in **`references/faq.md`** not already in the file above,
+   include them as secondary options marked with _(validated via Databricks)_
+3. Ask which one the user wants to run, or whether they prefer to adapt it to a different context
+4. Run and always respond with the **🧠 Rationale** and **🎯 Precision** sections at the end
 
-> O overview do segmento está em `references/overview.md`.
-> O catálogo completo de datasets está em `references/catalog.md`.
-> As perguntas validadas e aprovadas estão em `references/validated-questions.md`.
-> O FAQ com perguntas verificadas via Databricks está em `references/faq.md`.
-
----
-
-## Fluxo obrigatório para qualquer análise
-
-Sempre que uma tarefa envolver dados, siga este fluxo:
-
-1. **Consulte o catálogo** em `references/catalog.md` para identificar o(s) dataset(s) relevantes
-2. **Informe o usuário** qual dataset será usado e por quê, antes de prosseguir
-3. **Execute a consulta** via `databricks-nubank-sql` usando a tabela ETL correta
-4. **Responda com racional e precisão** (ver seção abaixo)
-5. Se o dataset não estiver no catálogo, busque no Glean ou via Databricks e sugira adicioná-lo
+> The segment overview is in `references/overview.md`.
+> The full dataset catalog is in `references/catalog.md`.
+> Validated and approved questions are in `references/validated-questions.md`.
+> The FAQ with Databricks-verified questions is in `references/faq.md`.
 
 ---
 
-## Fonte de dados
+## Mandatory flow for any analysis
 
-- **Repositório itaipu**: `nubank/itaipu` — datasets de ownership do squad U18 acessados via `datasets()` nos notebooks Databricks
-- **Tabelas ETL**: `br__dataset.*`, `br__core.*` — acessadas via SQL no Databricks Unity Catalog
-- **Tabelas de output**: `usr.under18.*` — geradas pelo projeto North Star Revamp
-- **Schema Unity Catalog**: sempre usar nome completo (`schema.tabela`)
+Whenever a task involves data, follow this flow:
+
+1. **Consult the catalog** in `references/catalog.md` to identify the relevant dataset(s)
+2. **Inform the user** which dataset will be used and why, before proceeding
+3. **Run the query** via `databricks-nubank-sql` using the correct ETL table
+4. **Respond with rationale and precision** (see section below)
+5. If the dataset is not in the catalog, search in Glean or via Databricks and suggest adding it
 
 ---
 
-## Regras de seleção de dataset
+## Data sources
 
-| Tipo de tarefa | Dataset principal |
+- **itaipu repository**: `nubank/itaipu` — datasets owned by the U18 squad, accessed via `datasets()` in Databricks notebooks
+- **ETL tables**: `br__dataset.*`, `br__core.*` — accessed via SQL in Databricks Unity Catalog
+- **Output tables**: `usr.under18.*` — generated by the North Star Revamp project
+- **Unity Catalog schema**: always use the full name (`schema.table`)
+
+---
+
+## Dataset selection rules
+
+| Task type | Primary dataset |
 |---|---|
-| Base de clientes U18 ativos vs. graduados | `br__dataset.monthly_underage_customers` |
-| Visão atual da base U18 | `br__dataset.underage_current_snapshot` |
+| Active U18 vs. graduated customer base | `br__dataset.monthly_underage_customers` |
+| Current U18 base snapshot | `br__dataset.underage_current_snapshot` |
 | Churn (hard) | `br__dataset.cross_product_customer_activity_v1` (`!valid_nubank_customer_in_month`) |
-| Churn (soft) | `usr.under18.2025_h2_okrs_kpis_baseline_dataset` coluna `soft_churn` — ver definição abaixo |
-| NPS / satisfação U18 | `br__dataset.internal_nps_responses` (filtrar `nps_type = "relationship"`) |
-| Principalidade de graduados | `br__dataset.customer_engagement_and_profitability` (`pbr`, `pba`) |
-| Adoção de caixinhas | `br__dataset.money_boxes_daily_custody` + `investments_money_boxes_flow` |
-| Purchase volume CC | `br__dataset.clearing_info` + `additional_card_relationship_daily_snapshot` |
-| Transferências / recebimentos | `br__dataset.transfer_outs_category` + `gba-all-transfers-in` |
-| Portabilidade PIX (principalidade) | `br__dataset.pix_alias_claims` |
-| Fraude / mule accounts | `br__dataset.fraud_fraudsters_and_suspects_big_mama_reports_metrics` + `mule_accounts_all_contestations` |
-| Responsáveis legais (LGs) | `br__dataset.underage_legal_guardians_historical_relationship` |
-| OKRs e KPIs mensais agregados | `usr.under18.2025_h2_okrs_kpis_grouped_dataset` |
-| Análise granular cliente × mês | `usr.under18.2025_h2_okrs_kpis_baseline_dataset` |
-| Taxa de fraude por faixa etária | `usr.under18.fraud_rate_dataset` |
-| KPIs por tier, income segment ou faixa etária | `usr.under18.overview_segments_grouped_dataset_overall` (filtrar por `type`) |
-| Distribuição geográfica por estado (UF) | `br__dataset.customer_id_to_customer_billing_address_state` + JOIN com snapshot U18 |
-| Distribuição por plataforma (Android/iOS), fabricante ou modelo | `br__dataset.customer_device_aggregation_monthly` (mensal) ou `customer_id_to_nu_device_id_snapshot` (snapshot) |
+| Churn (soft) | `usr.under18.2025_h2_okrs_kpis_baseline_dataset` column `soft_churn` — see definition below |
+| NPS / U18 satisfaction | `br__dataset.internal_nps_responses` (filter `nps_type = "relationship"`) |
+| Primary bank status of graduates | `br__dataset.customer_engagement_and_profitability` (`pbr`, `pba`) |
+| Savings Boxes (Caixinhas) adoption | `br__dataset.money_boxes_daily_custody` + `investments_money_boxes_flow` |
+| CC purchase volume | `br__dataset.clearing_info` + `additional_card_relationship_daily_snapshot` |
+| Transfers / incoming payments | `br__dataset.transfer_outs_category` + `gba-all-transfers-in` |
+| PIX portability (primary bank status) | `br__dataset.pix_alias_claims` |
+| Fraud / mule accounts | `br__dataset.fraud_fraudsters_and_suspects_big_mama_reports_metrics` + `mule_accounts_all_contestations` |
+| Legal Guardians (LGs) | `br__dataset.underage_legal_guardians_historical_relationship` |
+| Aggregated monthly OKRs and KPIs | `usr.under18.2025_h2_okrs_kpis_grouped_dataset` |
+| Granular customer × month analysis | `usr.under18.2025_h2_okrs_kpis_baseline_dataset` |
+| Fraud rate by age group | `usr.under18.fraud_rate_dataset` |
+| KPIs by tier, income segment, or age group | `usr.under18.overview_segments_grouped_dataset_overall` (filter by `type`) |
+| Geographic distribution by state (UF) | `br__dataset.customer_id_to_customer_billing_address_state` + JOIN with U18 snapshot |
+| Distribution by platform (Android/iOS), manufacturer, or model | `br__dataset.customer_device_aggregation_monthly` (monthly) or `customer_id_to_nu_device_id_snapshot` (snapshot) |
 
-**Definição de soft churn**: evento pontual que ocorre quando um cliente completa **4 meses consecutivos de inatividade**,
-tendo sido ativo pelo menos uma vez antes (`never_active = 0`). Não é um estado contínuo — é o momento em que o cliente
-"entra" no soft churn. A coluna `soft_churn` no baseline dataset registra esse evento (0 ou 1 por mês). Para análises
-de churn, sempre usar o último mês fechado — meses abertos inflam os números.
+**Soft churn definition**: a one-time event that occurs when a customer completes **4 consecutive months of inactivity**,
+having been active at least once before (`never_active = 0`). It is not a continuous state — it is the moment when the customer
+"enters" soft churn. The `soft_churn` column in the baseline dataset records this event (0 or 1 per month). For churn analyses,
+always use the last closed month — open months inflate the numbers.
 
-**Join universal**: `customer__id` — presente em todos os datasets de cliente.
-**Atenção**: nunca assuma um nome de coluna ou tabela. Sempre confirme no catálogo antes de escrever SQL.
-
----
-
-## Formato obrigatório de resposta
-
-**Toda resposta** — incluindo perguntas já catalogadas no FAQ — deve terminar com duas seções fixas:
-
-### 🧠 Racional
-
-Explique em linguagem acessível (para quem conhece o segmento U18 mas não sabe SQL) **por que** os dados foram
-buscados naquele dataset e **o que o número significa** para o negócio. Evite jargão técnico; prefira analogias
-de negócio.
-
-Estruture o racional em 3 partes:
-- **De onde veio o dado**: qual tabela e por quê ela é a fonte correta para essa pergunta
-- **O que o número significa**: interpretação para o negócio (não para dados)
-- **O que pode influenciar**: fatores que poderiam fazer o número variar (filtros de tempo, meses abertos, etc.)
-
-_Exemplo:_
-> "Usamos o snapshot atual porque ele só contém clientes que ainda são menores de idade hoje — diferente da tabela
-> histórica, que inclui quem já graduou. Isso garante que o número reflita exatamente quem está ativo no segmento agora.
-> Se o mês ainda não fechou, esse número pode estar ligeiramente diferente do que será no fechamento oficial."
-
-### 🎯 Precisão
-
-Indique o grau de confiança na resposta:
-
-- **Alta** — o dado vem diretamente de uma tabela canônica do squad U18, sem transformações, e é consistente
-  com análises similares verificadas em outros contextos (Databricks, Glean, dashboards QuickSight)
-- **Média** — o dado está correto na fonte consultada, mas pode haver variações dependendo de filtros,
-  janelas de tempo ou outras metodologias usadas em relatórios internos
-- **Baixa** — há incerteza sobre se a fonte consultada é a mais atual ou se a lógica aplicada é equivalente
-  à usada em outros arquivos internos
-
-Se a precisão for **Média** ou **Baixa**, explique brevemente o motivo e sugira como validar
-(ex: cruzar com dashboard QuickSight, verificar no Glean, comparar com `usr.under18.*`).
+**Universal join key**: `customer__id` — present in all customer datasets.
+**Note**: never assume a column or table name. Always confirm in the catalog before writing SQL.
 
 ---
 
-## Quando o dataset não está no catálogo
+## Mandatory response format
 
-Se o usuário pedir dados que não constam no catálogo:
-1. Avise que o dataset não está catalogado
-2. Busque no Glean (`mcp__glean_default__search`) com termos como `itaipu under-18 dataset <tema>`
-3. Se encontrar, sugira adicionar ao catálogo em `references/catalog.md`
+**Every response** — including questions already cataloged in the FAQ — must end with two fixed sections:
+
+### 🧠 Rationale
+
+Explain in plain language (for someone who knows the U18 segment but does not know SQL) **why** the data was
+fetched from that dataset and **what the number means** for the business. Avoid technical jargon; prefer business analogies.
+
+Structure the rationale in 3 parts:
+- **Where the data came from**: which table and why it is the correct source for this question
+- **What the number means**: interpretation for the business (not for data)
+- **What can influence it**: factors that could cause the number to vary (time filters, open months, etc.)
+
+_Example:_
+> "We used the current snapshot because it only contains customers who are still underage today — unlike the
+> historical table, which includes those who have already graduated. This ensures the number reflects exactly
+> who is currently active in the segment.
+> If the month has not yet closed, this number may differ slightly from the official month-end figure."
+
+### 🎯 Precision
+
+Indicate the confidence level for the response:
+
+- **High** — the data comes directly from a canonical U18 squad table, without transformations, and is consistent
+  with similar analyses verified in other contexts (Databricks, Glean, QuickSight dashboards)
+- **Medium** — the data is correct in the consulted source, but may vary depending on filters,
+  time windows, or other methodologies used in internal reports
+- **Low** — there is uncertainty about whether the consulted source is the most current or whether the applied logic is equivalent
+  to the one used in other internal files
+
+If precision is **Medium** or **Low**, briefly explain the reason and suggest how to validate
+(e.g. cross-reference with QuickSight dashboard, check in Glean, compare with `usr.under18.*`).
 
 ---
 
-## Atualização do catálogo
+## When the dataset is not in the catalog
 
-O catálogo em `references/catalog.md` deve ser atualizado sempre que:
-- Novos datasets forem identificados para o segmento U18
-- Tabelas ETL forem renomeadas ou descontinuadas
-- Novos campos relevantes forem identificados em análises
-
-O arquivo `references/validated-questions.md` deve ser atualizado sempre que:
-- A usuária validar que uma resposta da skill está correta
-- Uma nova pergunta for testada e aprovada com output real
+If the user requests data not listed in the catalog:
+1. Notify that the dataset is not cataloged
+2. Search in Glean (`mcp__glean_default__search`) with terms such as `itaipu under-18 dataset <topic>`
+3. If found, suggest adding it to the catalog in `references/catalog.md`
 
 ---
 
-> 📖 Leia `references/catalog.md` para o inventário completo de datasets.
-> ✅ Leia `references/validated-questions.md` para perguntas validadas e aprovadas pela usuária.
-> 🔧 Leia `references/github-mcp-setup.md` para instruções de configuração do MCP GitHub (opcional).
+## Catalog updates
+
+The catalog in `references/catalog.md` should be updated whenever:
+- New datasets are identified for the U18 segment
+- ETL tables are renamed or discontinued
+- New relevant fields are identified in analyses
+
+The file `references/validated-questions.md` should be updated whenever:
+- The user confirms that a skill response is correct
+- A new question is tested and approved with real output
+
+---
+
+> 📖 Read `references/catalog.md` for the complete dataset inventory.
+> ✅ Read `references/validated-questions.md` for questions validated and approved by the user.
+> 🔧 Read `references/github-mcp-setup.md` for GitHub MCP configuration instructions (optional).

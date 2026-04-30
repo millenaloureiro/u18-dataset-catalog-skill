@@ -30,7 +30,7 @@ Permite consultar métricas, rodar queries e explorar datasets do segmento diret
 ```bash
 # Cria o diretório de skills (se não existir) e clona o repositório
 mkdir -p ~/.claude/skills
-git clone https://github.com/millena-loureiro/u18-dataset-catalog-skill.git \
+git clone https://github.com/millenaloureiro/u18-dataset-catalog-skill.git \
   ~/.claude/skills/u18-dataset-catalog
 ```
 

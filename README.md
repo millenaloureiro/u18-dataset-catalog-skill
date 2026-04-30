@@ -94,7 +94,6 @@ u18-dataset-catalog/
     ├── overview.md                   # Full segment briefing (cache/fallback)
     ├── catalog.md                    # ETL dataset inventory
     ├── validated-questions.md        # 43 validated questions with queries
-    ├── faq.md                        # Questions tested via Databricks
     └── github-mcp-setup.md          # MCP configuration instructions
 ```
 

@@ -219,15 +219,12 @@ When the user chooses a category:
 
 1. List the validated questions for that category from **`references/validated-questions.md`**
    (questions with a query verified and approved by the user — primary source for the menu)
-2. If there are additional questions in **`references/faq.md`** not already in the file above,
-   include them as secondary options marked with _(validated via Databricks)_
-3. Ask which one the user wants to run, or whether they prefer to adapt it to a different context
-4. Run and always respond with the **🧠 Rationale** and **🎯 Precision** sections at the end
+2. Ask which one the user wants to run, or whether they prefer to adapt it to a different context
+3. Run and always respond with the **🧠 Rationale** and **🎯 Precision** sections at the end
 
 > The segment overview is in `references/overview.md`.
 > The full dataset catalog is in `references/catalog.md`.
 > Validated and approved questions are in `references/validated-questions.md`.
-> The FAQ with Databricks-verified questions is in `references/faq.md`.
 
 ---
 
